@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PEEPI · Planejamento Eletroenergético do Estado do Piauí</title>
+<meta name="description" content="Portal oficial do Planejamento Eletroenergético do Estado do Piauí (PEEPI): cadernos técnicos em PDF, Mapa Eletroenergético Interativo e Dashboard de Indicadores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-pdf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M12 12v6M9 15l3 3 3-3"/></symbol>
+<symbol id="i-graf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+<symbol id="i-mapa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5zM9 4v13.5M15 6.5V20"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-arcos" viewBox="0 0 200 200"><g fill="none" stroke="#3a7bd5" stroke-width="1.5"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="95"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="165"/><circle cx="200" cy="200" r="200"/></g><circle cx="200" cy="200" r="36" fill="#f5be1a"/></symbol>
+</svg>
+
+<!-- Barra Superior Institucional Padrão SEPLAN-PI (dados.pi.gov.br / dialogos.pi.gov.br) -->
+<div class="seplan-apps-bar" role="region" aria-label="Barra institucional da SEPLAN-PI">
+  <div class="seplan-apps-bar__content wrap">
+    <div class="seplan-apps-bar__nav-container">
+      <a href="https://www.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__site-button">Site da SEPLAN</a>
+      <div class="seplan-apps-bar__mobile-menu">
+        <button type="button" class="seplan-apps-bar__mobile-button" id="seplan-mobile-btn" aria-expanded="false" aria-controls="seplan-mobile-dropdown">
+          Programas e projetos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="seplan-apps-bar__mobile-dropdown" id="seplan-mobile-dropdown">
+          <a href="https://www.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link seplan-apps-bar__mobile-link--destaque">Site da SEPLAN</a>
+          <a href="https://dialogos.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">Diálogos</a>
+          <a href="https://opa.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">OPA</a>
+          <a href="https://dados.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">dadosPI</a>
+          <a href="https://pactospelopiaui.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">Pactos pelo Piauí</a>
+          <a href="https://www.seplan.pi.gov.br/projetos/retribuir/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">Retribuir</a>
+          <a href="https://psi.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">PSI</a>
+          <a href="https://www.seplan.pi.gov.br/projetos/pilares-ii/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__mobile-link">Pilares</a>
+        </div>
+      </div>
+      <nav class="seplan-apps-bar__desktop-nav" aria-label="Programas e projetos da SEPLAN">
+        <a href="https://dialogos.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">Diálogos</a>
+        <a href="https://opa.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">OPA</a>
+        <a href="https://dados.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">dadosPI</a>
+        <a href="https://pactospelopiaui.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">Pactos pelo Piauí</a>
+        <a href="https://www.seplan.pi.gov.br/projetos/retribuir/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">Retribuir</a>
+        <a href="https://psi.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">PSI</a>
+        <a href="https://www.seplan.pi.gov.br/projetos/pilares-ii/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__nav-link">Pilares</a>
+      </nav>
+    </div>
+    <a href="https://www.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-apps-bar__logo-link" aria-label="SEPLAN-PI">
+      <img src="assets/logo-seplan-white.svg" alt="SEPLAN - Secretaria do Planejamento · Governo do Piauí" class="seplan-apps-bar__logo" width="161" height="60">
+    </a>
+  </div>
+</div>
+
+<!-- Cabeçalho de navegação do Portal PEEPI -->
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="PEEPI, início">
+      <svg class="marca" viewBox="-6 -6 287 412" aria-hidden="true">
+        <use href="#uf-pi" fill="#0b4ea2" stroke="#0b4ea2" stroke-width="10"/>
+        <path d="M206.5 24L156.9 114.2L146.2 196.4L183.6 274.3M146.2 196.4L81.1 309" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+        <circle cx="156.9" cy="114.2" r="32" fill="#f5be1a" stroke="#ffffff" stroke-width="10"/>
+      </svg>
+      <span class="nome"><b>PEEPI</b><small>Planejamento Eletroenergético do Estado do Piauí</small></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="principal" id="nav" aria-label="Principal">
+      <a class="lk" href="#inicio">Início</a>
+      <a class="lk" href="#plano">O PEEPI</a>
+      <a class="lk" href="#cadernos">Cadernos</a>
+      <a class="lk" href="#plataforma">Mapa &amp; Dashboard</a>
+      <a class="lk" href="#parceiros">Governança</a>
+      <a class="btn btn-verde btn-pilula" id="nav-mapa" href="#plataforma"><svg width="16" height="16"><use href="#i-graf"/></svg>Mapa &amp; Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <svg class="cena" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4ea2"/><stop offset=".62" stop-color="#5d95dc"/><stop offset=".78" stop-color="#a9c8ee"/></linearGradient>
+      <radialGradient id="brilho" cx="1230" cy="560" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".95"/><stop offset=".25" stop-color="#f5be1a" stop-opacity=".45"/><stop offset="1" stop-color="#f5be1a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="placa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4f93"/><stop offset="1" stop-color="#0a2a57"/></linearGradient>
+      <g id="pa-turbina">
+        <path d="M0 0 C 7 -24 6 -128 0 -152 C -4 -128 -5 -24 0 0 Z" fill="#f6f9fe"/>
+        <path d="M0 0 C 7 -24 6 -128 0 -152 C -4 -128 -5 -24 0 0 Z" fill="#f6f9fe" transform="rotate(120)"/>
+        <path d="M0 0 C 7 -24 6 -128 0 -152 C -4 -128 -5 -24 0 0 Z" fill="#f6f9fe" transform="rotate(240)"/>
+        <circle r="7" fill="#ffffff"/>
+      </g>
+      <g id="mastro-turbina">
+        <path d="M-5 0 L5 0 L12 640 L-12 640 Z" fill="#eaf2fc"/>
+        <rect x="-10" y="-7" width="26" height="14" rx="5" fill="#eaf2fc"/>
+      </g>
+      <g id="torre" fill="none" stroke="#0b2d61" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M-14 0L-3 -110L3 -110L14 0M-11 -24H11M-8 -52H8M-5 -80H5M-11 -24L8 -52M11 -24L-8 -52M-8 -52L5 -80M8 -52L-5 -80M-22 -92H22M-16 -104H16M-22 -92L-4 -100M22 -92L4 -100M-3 -110L0 -122L3 -110"/>
+        <path d="M-22 -92v6M22 -92v6M-16 -104v6M16 -104v6" stroke-width="1.6"/>
+        <g fill="#f5be1a" stroke="none">
+          <circle cx="-22" cy="-86" r="1.8"/><circle cx="22" cy="-86" r="1.8"/>
+          <circle cx="-16" cy="-98" r="1.6"/><circle cx="16" cy="-98" r="1.6"/>
+        </g>
+      </g>
+    </defs>
+
+    <!-- Céu e sol -->
+    <rect width="1600" height="800" fill="url(#ceu)"/>
+    <circle cx="1230" cy="560" r="420" fill="url(#brilho)"/>
+    <circle cx="1230" cy="560" r="60" fill="#ffd45a"/>
+
+    <!-- Aerogeradores ancorados atrás da serra distante (sem flutuar e com rotações independentes) -->
+    <g opacity=".72">
+      <g transform="translate(770 330) scale(.56)">
+        <use href="#mastro-turbina"/>
+        <g><use href="#pa-turbina"/><animateTransform attributeName="transform" type="rotate" from="25" to="385" dur="12s" repeatCount="indefinite"/></g>
+      </g>
+      <g transform="translate(955 362) scale(.46)">
+        <use href="#mastro-turbina"/>
+        <g><use href="#pa-turbina"/><animateTransform attributeName="transform" type="rotate" from="145" to="505" dur="10.5s" repeatCount="indefinite"/></g>
+      </g>
+      <g transform="translate(1115 392) scale(.36)">
+        <use href="#mastro-turbina"/>
+        <g><use href="#pa-turbina"/><animateTransform attributeName="transform" type="rotate" from="260" to="620" dur="13.5s" repeatCount="indefinite"/></g>
+      </g>
+    </g>
+
+    <!-- Serra distante -->
+    <path d="M0 595 C 240 545 460 585 700 562 S 1100 535 1340 565 S 1520 550 1600 558 L1600 800 L0 800Z" fill="#2d64ad"/>
+
+    <!-- Aerogeradores em plano intermediário, firmados no terreno à direita -->
+    <g opacity=".92">
+      <g transform="translate(1385 268) scale(.86)">
+        <use href="#mastro-turbina"/>
+        <g><use href="#pa-turbina"/><animateTransform attributeName="transform" type="rotate" from="75" to="435" dur="9.5s" repeatCount="indefinite"/></g>
+      </g>
+      <g transform="translate(1525 338) scale(.58)">
+        <use href="#mastro-turbina"/>
+        <g><use href="#pa-turbina"/><animateTransform attributeName="transform" type="rotate" from="195" to="555" dur="11.5s" repeatCount="indefinite"/></g>
+      </g>
+    </g>
+
+    <!-- Colina intermediária -->
+    <path d="M0 642 C 280 612 540 638 860 626 S 1380 618 1600 636 L1600 800 L0 800Z" fill="#164a8f"/>
+
+    <!-- Linha de transmissão: 5 torres alinhadas e cabos catenários conectados exatamente nos isoladores -->
+    <g opacity=".88">
+      <!-- Cabos superiores (esquerdo e direito) -->
+      <g fill="none" stroke="#0b2d61" stroke-width="1.25" stroke-linecap="round">
+        <path d="M-20 568 Q46 584 112.4 560.2 Q263.6 582 414.8 556.9 Q570.4 580 725.9 557.8 Q880.6 580 1035.3 555.8 Q1184.4 578 1333.4 552.1 Q1476 574 1620 558"/>
+        <path d="M-20 568 Q64 584 147.6 560.2 Q296.4 582 445.2 556.9 Q599.6 580 754.1 557.8 Q909.4 580 1064.7 555.8 Q1215.6 578 1366.6 552.1 Q1493 574 1620 558"/>
+      </g>
+      <!-- Cabos inferiores (esquerdo e direito) -->
+      <g fill="none" stroke="#0b2d61" stroke-width="1.35" stroke-linecap="round">
+        <path d="M-20 582 Q43 598 105.8 573.4 Q257.5 596 409.1 568.3 Q564.9 592 720.6 568.3 Q875.2 592 1029.8 566.9 Q1178.5 590 1327.1 564.6 Q1473 586 1620 572"/>
+        <path d="M-20 582 Q67 598 154.2 573.4 Q302.5 596 450.9 568.3 Q605.1 592 759.4 568.3 Q914.8 592 1070.2 566.9 Q1221.5 590 1372.9 564.6 Q1496 586 1620 572"/>
+      </g>
+      <!-- Torres assentadas na colina -->
+      <use href="#torre" transform="translate(130 668) scale(1.10)"/>
+      <use href="#torre" transform="translate(430 650) scale(.95)"/>
+      <use href="#torre" transform="translate(740 644) scale(.88)"/>
+      <use href="#torre" transform="translate(1050 646) scale(.92)"/>
+      <use href="#torre" transform="translate(1350 654) scale(1.04)"/>
+    </g>
+
+    <!-- Primeiro plano com parque solar -->
+    <path d="M0 676 C 340 658 760 672 1180 664 S 1480 662 1600 670 L1600 800 L0 800Z" fill="#0d3b78"/>
+    <g fill="url(#placa)" stroke="#5d95dc" stroke-width="1.2">
+      <path d="M60 706 L360 696 L380 740 L70 752 Z"/>
+      <path d="M420 694 L720 686 L742 730 L432 742 Z"/>
+      <path d="M780 684 L1080 678 L1104 722 L794 732 Z"/>
+      <path d="M30 762 L370 750 L392 800 L36 800 Z"/>
+      <path d="M430 748 L770 738 L796 792 L440 800 Z"/>
+      <path d="M830 736 L1170 728 L1198 786 L846 796 Z"/>
+    </g>
+    <g stroke="#5d95dc" stroke-width=".8" opacity=".6">
+      <path d="M135 704 L150 750 M210 701 L228 748 M285 698 L305 745 M495 691 L512 738 M570 689 L590 736 M645 687 L666 734 M855 682 L872 729 M930 680 L950 727 M1005 679 L1028 725"/>
+    </g>
+    <path d="M0 790 L1600 790 L1600 800 L0 800Z" fill="#062b5f"/>
+  </svg>
+  <div class="veu"></div>
+  <div class="wrap">
+    <h1>Planejamento Eletroenergético do Estado do Piauí</h1>
+    <p class="lead">A porta de entrada oficial do <b>PEEPI</b>: acesse os <b>cadernos técnicos</b>, explore o <b>Mapa Eletroenergético Interativo</b> com análise de conexão e aptidão territorial, e consulte o <b>Dashboard de Indicadores</b> por município e Território de Desenvolvimento.</p>
+    <div class="acoes">
+      <a class="btn btn-azul" href="#cadernos"><svg width="17" height="17"><use href="#i-pdf"/></svg>Ver os Cadernos</a>
+      <a class="btn btn-branco" id="hero-dash" href="https://pedromenndess.github.io/dashboard_caderno_3/?aba=aptidao&nivel=territorios&mapa=AG-A" target="_blank" rel="noopener noreferrer"><svg width="17" height="17"><use href="#i-graf"/></svg>Acessar Dashboard</a>
+      <a class="btn btn-verde" id="hero-mapa" href="https://magnificent-fox-2c384a.netlify.app/" target="_blank" rel="noopener noreferrer"><svg width="17" height="17"><use href="#i-mapa"/></svg>Abrir Mapa Interativo</a>
+    </div>
+    <div class="hero-metricas" aria-label="Números-chave do setor elétrico piauiense (ano-base 2025)">
+      <div><b>7.168,8 MW</b><span>Geração centralizada instalada</span></div>
+      <div><b>126.335 km</b><span>Extensão da rede elétrica (AT/MT/BT)</span></div>
+      <div><b>101 SEs · 318</b><span>Subestações e alimentadores mapeados</span></div>
+      <div><b>224 municípios</b><span>12 Territórios · grade de 1 km no C5</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="plano">
+  <div class="wrap">
+    <div class="cab dividido">
+      <h2>Planejar hoje a energia que vai mover o Piauí amanhã</h2>
+      <p>Instituído pelo <b>Decreto Estadual nº 24.520/2026</b> e coordenado pela <b>SEPLAN-PI / SUMER</b>, o <b>PEEPI</b> é o instrumento técnico de planejamento territorializado do setor elétrico piauiense. A partir da base de dados da distribuidora (<b>BDGD 2025</b>) e de bases oficiais (ANEEL, ONS, EPE e IBGE), avalia como aproveitar internamente a geração renovável do Estado, qualificar o atendimento à população e atrair carga industrial, agroindústria, data centers e hidrogênio verde nos <b>224 municípios</b> e <b>12 Territórios de Desenvolvimento</b>.</p>
+    </div>
+
+    <div class="entregas">
+      <a class="bc bc-cad" href="#cadernos">
+        <svg class="grafismo" aria-hidden="true"><use href="#i-arcos"/></svg>
+        <span class="lbl">Série Cadernos Técnicos</span>
+        <h3>Os Cadernos do PEEPI</h3>
+        <p>Do diagnóstico da infraestrutura elétrica existente ao zoneamento estratégico em grade de 1 km. Cada caderno reúne metodologia, fontes declaradas e resultados em PDF.</p>
+        <span class="mais">Explorar os cadernos <svg width="16" height="16"><use href="#i-seta"/></svg></span>
+        <span class="capas" aria-hidden="true"><span><small>CADERNO</small><b>01</b></span><span><small>CADERNO</small><b>02</b></span><span><small>CADERNO</small><b>03</b></span><span><small>CADERNO</small><b>04</b></span><span><small>CADERNO</small><b>05</b></span></span>
+      </a>
+
+      <a class="bc bc-ter" id="card-mapa" href="https://magnificent-fox-2c384a.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <svg class="mapa-mini mapa-pi" viewBox="-16 -16 307 432" aria-hidden="true">
+          <use href="#uf-pi"/>
+          <path class="rede" d="M206.5 14L156.9 114.2L146.2 196.4L183.6 274.3M146.2 196.4L81.1 309"/>
+          <g class="nos">
+            <circle cx="206.5" cy="14" r="6"/>
+            <circle class="capital" cx="156.9" cy="114.2" r="12"/>
+            <circle cx="146.2" cy="196.4" r="7"/>
+            <circle cx="183.6" cy="274.3" r="6"/>
+            <circle cx="81.1" cy="309" r="7"/>
+          </g>
+        </svg>
+        <span class="lbl">WebGIS · Acesso direto</span>
+        <span class="big">224<small>municípios</small></span>
+        <h3>Mapa Eletroenergético Interativo</h3>
+        <p>Camadas dos Cadernos 1 a 5, Análise de Conexão (rota em 100 m), aptidão C5 e calculadora de obra/ERD/PFC.</p>
+        <span class="mais">Abrir Mapa Interativo <svg width="15" height="15"><use href="#i-ext"/></svg></span>
+      </a>
+
+      <a class="bc bc-plat" id="card-dash" href="https://pedromenndess.github.io/dashboard_caderno_3/?aba=aptidao&nivel=territorios&mapa=AG-A" target="_blank" rel="noopener noreferrer">
+        <span class="top">
+          <span style="display:grid;gap:12px">
+            <span class="lbl">Dashboard · Indicadores</span>
+            <h3>Painel de Indicadores e Aptidão</h3>
+          </span>
+          <svg class="mini" viewBox="0 0 170 100" aria-hidden="true">
+            <rect width="170" height="100" rx="10" fill="#f2f6fb"/>
+            <g stroke="#d3dce8"><path d="M14 82H156M14 58H156M14 34H156"/></g>
+            <g fill="#bdd3ee">
+              <rect x="22" y="56" width="16" height="26" rx="3"/>
+              <rect x="48" y="44" width="16" height="38" rx="3"/>
+              <rect x="74" y="50" width="16" height="32" rx="3"/>
+              <rect x="100" y="34" width="16" height="48" rx="3"/>
+              <rect x="126" y="24" width="16" height="58" rx="3" fill="#0b4ea2"/>
+            </g>
+            <path d="M30 52 L56 40 L82 45 L108 30 L134 20" fill="none" stroke="#0c7d47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="134" cy="20" r="4.5" fill="#f5be1a" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+        </span>
+        <p>Dashboard interativo com indicadores, mapas temáticos e recortes pelos <b>12 Territórios de Desenvolvimento</b> e municípios.</p>
+        <span class="mais">Acessar Dashboard <svg width="15" height="15"><use href="#i-ext"/></svg></span>
+      </a>
+    </div>
+
+    <div class="estrutura">
+      <div class="eco-topo">
+        <h3>Do diagnóstico ao zoneamento estratégico do território</h3>
+        <p class="eco-sub">Os cinco cadernos técnicos encadeiam a linha de base elétrica, projeções até 2035, dimensões social e ambiental e mapas de aptidão AHP — complementados pelo Caderno 06 (Indicadores e Monitoramento).</p>
+      </div>
+      <a class="hub" href="https://magnificent-fox-2c384a.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <svg class="fundo" aria-hidden="true"><use href="#i-arcos"/></svg>
+        <span class="tx">
+          <b>PEEPI</b>
+          <small>Planejamento Eletroenergético do Estado do Piauí</small>
+          <span class="chip">Ano-base BDGD 2025 · 224 municípios</span>
+          <span class="leg">
+            <span><i class="lg-no"></i>Rede elétrica</span>
+            <span><svg width="14" height="14" viewBox="0 0 20 20"><use href="#i-eol"/></svg>Eólica</span>
+            <span><i class="lg-sol"></i>Solar</span>
+            <span><i class="lg-hid"></i>Hidrelétrica</span>
+            <span><i class="lg-bio"></i>Biomassa</span>
+          </span>
+          <small class="fonte-mapa">Clique para abrir o Mapa Eletroenergético Interativo. Contorno: IBGE.</small>
+        </span>
+        <svg class="mapa-pi" viewBox="-16 -16 307 432" role="img" aria-label="Mapa do Piauí com representação esquemática da infraestrutura eletroenergética">
+          <defs><symbol id="i-eol" viewBox="0 0 20 20"><path d="M10 10V19.5M10 10V1.5M10 10L2.6 14.3M10 10L17.4 14.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></symbol></defs>
+          <path class="uf" id="uf-pi" d="M255.8 268.6L258.4 267.7L258.9 266.6L262.2 263.5L264.3 263.4L263.6 261.7L265.0 258.1L265.7 256.5L266.5 254.8L266.8 249.6L266.0 247.7L261.6 246.2L260.2 245.0L260.6 243.2L262.1 241.9L262.8 239.9L261.6 236.8L259.9 235.0L258.2 231.2L258.9 230.0L261.3 228.9L266.3 226.9L266.7 223.9L267.5 223.3L268.4 218.0L269.4 214.2L269.2 213.5L270.7 211.5L272.2 209.3L272.3 204.5L272.2 201.0L274.2 199.4L275.0 198.0L272.0 198.5L269.8 194.6L263.7 193.8L261.3 191.9L258.5 191.8L257.4 190.7L257.9 189.0L257.2 188.1L256.3 185.9L254.7 184.4L254.6 183.2L253.8 178.0L255.1 175.4L254.8 173.7L251.6 169.7L251.3 163.9L250.6 161.5L248.9 161.0L249.1 159.8L250.5 157.4L250.2 154.7L249.0 151.4L248.8 147.3L248.6 145.3L247.4 142.7L248.9 141.2L249.1 139.5L247.7 136.7L247.8 133.9L248.5 132.7L247.4 131.3L248.7 129.7L247.5 127.7L248.3 126.3L247.9 124.3L248.7 122.8L247.8 118.2L243.1 115.2L240.4 114.1L238.5 111.0L235.2 106.9L233.7 106.8L233.3 104.4L232.2 103.4L233.0 100.5L234.0 98.6L232.2 97.9L235.6 93.8L233.0 90.7L232.7 88.9L233.6 88.6L235.1 86.1L235.7 83.7L237.1 78.8L238.6 76.7L237.8 72.3L239.6 69.7L238.6 68.9L237.6 66.8L238.9 63.3L238.5 62.6L236.2 62.5L235.5 61.7L232.7 61.7L232.3 60.3L233.3 59.3L233.7 58.0L232.4 55.8L230.4 52.1L232.0 49.8L231.7 48.4L232.7 46.8L229.4 45.4L228.1 45.4L228.3 42.5L226.5 39.4L228.0 39.0L228.8 36.3L229.7 36.0L228.5 33.7L228.6 30.8L226.1 31.4L225.0 30.7L224.2 29.0L225.1 26.8L228.7 20.7L229.3 18.5L231.9 16.2L231.7 14.5L232.1 13.6L231.2 10.4L228.7 9.5L228.7 8.0L227.8 8.3L225.0 7.2L223.2 7.3L221.1 6.8L219.6 7.5L217.4 6.9L214.6 6.8L212.8 5.2L211.3 4.4L208.9 2.2L208.4 2.5L206.4 0.0L204.2 0L203.1 1.3L203.3 2.8L202.3 5.5L203.8 7.7L205.7 10.0L204.4 12.8L202.1 14.8L199.4 17.4L199.4 18.6L196.8 22.5L196.5 22.8L195.2 24.0L192.4 24.8L189.8 24.9L189.7 28.8L188.5 30.8L186.3 31.4L186.0 33.0L184.9 32.8L182.5 33.6L181.1 34.0L179.6 33.1L178.5 33.9L176.9 33.9L176.3 35.1L175.1 34.1L172.9 35.6L171.7 33.7L170.2 35.7L170.0 36.9L168.4 39.3L166.1 40.6L165.8 41.8L165.0 42.8L163.0 44.8L162.6 45.9L163.2 47.5L162.5 49.3L163.1 50.6L162.5 51.2L160.7 55.2L159.8 57.3L157.8 58.6L157.4 59.8L156.1 60.5L154.7 62.7L154.2 64.7L153.5 65.9L152.0 66.6L152.5 68.4L150.0 69.0L147.8 71.6L147.9 74.7L148.9 76.6L148.9 78.5L149.7 79.7L152.2 80.5L153.4 81.8L153.1 83.2L154.5 85.2L153.3 87.2L153.7 88.6L151.2 92.7L149.5 94.5L150.7 95.9L150.8 97.6L149.6 98.5L150.2 100.4L152.2 102.1L152.4 104.3L152.5 104.6L154.3 106.7L153.8 108.2L155.2 113.4L156.1 114.8L156.9 119.1L155.5 121.5L156.3 123.6L156.1 125.3L155.7 126.7L152.7 129.0L151.5 129.2L150.5 131.3L148.7 132.0L148.5 133.5L147.4 134.7L147.0 136.3L145.6 138.8L143.2 139.1L142.6 139.9L143.3 141.6L142.9 142.7L143.5 145.8L142.3 146.9L142.6 150.7L143.5 152.1L142.5 154.3L143.1 156.6L144.7 158.2L144.8 159.4L143.5 160.8L144.8 163.7L147.6 164.5L148.2 165.5L148.6 167.4L150.4 168.2L154.2 171.0L154.5 173.8L155.5 175.4L153.1 179.1L153.7 182.3L152.7 183.4L152.7 187.0L151.7 188.4L151.3 190.5L149.7 193.1L148.3 193.9L147.5 195.4L144.8 196.0L142.9 195.5L142.3 196.3L140.0 197.1L138.5 196.3L135.1 196.3L134.0 197.5L130.5 197.8L128.2 199.6L125.1 200.1L123.4 198.9L122.5 197.8L120.9 197.4L119.9 195.4L118.8 195.8L116.2 194.0L112.4 192.9L110.5 193.2L108.7 193.1L107.3 194.3L104.2 195.9L102.8 195.6L102.0 196.5L100.7 195.1L99.2 195.8L96.0 196.3L95.7 198.3L92.9 198.2L91.7 201.1L90.2 202.1L90.1 203.8L88.8 204.4L88.5 206.2L86.5 207.7L85.0 209.6L85.2 210.5L85.2 211.3L83.4 213.5L82.7 213.1L79.8 213.6L77.6 215.1L75.6 215.8L73.7 217.2L73.2 218.4L71.1 218.9L68.6 222.8L66.5 223.8L65.0 227.1L63.1 226.8L62.5 225.4L60.7 226.2L58.9 225.4L57.4 226.6L56.4 228.3L54.9 228.5L53.7 230.5L50.7 231.2L50.5 231.3L47.6 232.8L45.8 232.3L42.5 232.8L39.5 235.4L38.6 234.6L37.3 235.6L33.7 236.0L30.6 239.0L27.8 240.5L26.1 246.2L23.8 249.9L24.7 251.0L23.8 252.6L21.9 258.1L22.6 258.8L21.5 261.3L21.6 264.3L20.3 266.7L17.7 268.9L17.6 270.8L15.6 275.6L14.8 276.0L13.7 278.8L14.1 281.1L12.4 284.8L11.3 285.6L9.1 291.7L6.7 292.9L4.4 295.1L3.3 296.6L3.8 298.0L1.6 302.0L4.5 307.5L5.1 310.0L4.8 311.8L6.3 314.7L6.4 317.0L5.9 320.2L6.9 322.6L8.8 323.0L11.1 326.0L11.5 329.2L10.5 330.3L9.1 333.1L10.1 335.8L9.6 338.9L9.2 339.7L10.1 341.8L10.1 343.4L8.0 347.8L9.0 351.6L8.4 354.4L7.2 357.5L7.3 359.9L6.2 362.0L4.0 364.1L2.6 366.7L0.8 366.8L0 368.1L1.4 369.1L2.8 372.1L5.7 372.7L6.9 371.2L5.5 369.8L6.4 367.5L7.8 367.0L11.4 367.6L13.8 366.3L14.6 364.5L14.8 362.1L16.4 362.1L20.7 359.8L22.4 361.4L22.2 363.4L22.9 365.2L24.5 366.5L24.6 368.1L26.1 369.3L29.1 372.1L29.1 374.8L30.7 376.3L30.5 377.2L28.2 379.5L28.7 384.7L29.8 386.1L31.3 386.4L32.0 387.8L32.6 390.4L33.9 391.5L36.9 392.5L38.0 394.8L42.3 395.6L46.0 395.6L47.5 396.2L49.2 397.8L51.3 398.2L52.7 399.5L53.3 400.0L56.6 397.9L57.4 398.6L59.3 396.9L60.3 394.1L63.8 391.8L66.2 391.7L66.1 388.2L68.1 387.6L70.5 385.2L74.2 386.3L76.6 384.2L79.5 383.9L81.8 381.4L83.3 381.8L85.6 385.0L88.0 384.6L90.5 386.0L91.8 385.9L93.2 383.8L94.5 383.4L95.1 382.9L96.1 379.3L97.3 377.8L96.8 376.3L97.2 374.7L99.1 375.0L101.7 375.9L102.7 373.8L103.7 371.9L106.5 369.3L106.5 366.8L109.0 363.9L110.3 358.2L113.2 358.3L113.5 357.4L114.6 356.0L114.8 354.1L113.3 353.3L113.6 351.7L112.7 350.3L114.3 349.0L115.5 346.9L114.9 345.9L109.0 342.9L108.6 340.1L106.3 336.8L106.3 334.3L105.7 333.1L106.5 331.3L109.0 328.0L109.2 327.7L110.7 326.8L113.7 326.1L117.0 323.8L117.7 322.8L119.0 321.3L120.9 320.7L123.0 318.9L125.9 318.6L128.0 321.0L128.9 322.7L132.9 325.2L133.3 326.1L136.6 325.2L137.8 326.2L139.3 324.2L141.3 323.8L143.6 325.2L144.3 325.0L145.2 325.9L147.8 325.2L149.2 326.6L149.1 329.1L149.9 331.1L151.8 331.4L153.2 333.1L155.5 333.0L155.9 335.9L158.4 335.9L159.0 334.4L161.0 332.7L162.2 332.3L165.7 332.0L166.5 330.9L167.1 330.0L170.8 330.1L171.8 329.8L172.4 328.0L174.0 328.2L175.4 325.6L178.1 324.3L178.4 322.8L180.4 321.1L182.7 320.8L184.8 319.5L189.2 319.6L191.2 319.2L192.4 318.2L194.9 317.8L195.8 318.6L197.1 317.8L199.6 319.2L202.1 317.2L202.8 317.4L203.7 317.4L205.5 312.8L208.8 309.9L208.9 307.0L210.9 306.3L211.8 305.1L213.6 304.9L214.9 303.5L217.9 303.7L218.1 302.3L220.7 297.9L221.4 297.9L224.4 294.5L225.8 291.3L227.0 291.3L228.0 291.3L230.4 289.0L232.2 289.0L234.0 288.2L234.7 285.6L236.3 285.1L237.1 282.8L238.2 283.2L240.0 281.7L240.7 279.8L241.6 280.0L242.5 277.8L245.4 276.2L247.9 278.5L249.1 277.3L248.9 276.3L251.1 274.8L253.2 274.3L253.2 272.3L255.1 271.1L254.9 269.4L255.8 268.6Z"/>
+          <path class="rede" d="M206.5 7L156.9 114.2L119 196L146.2 196.4L221.5 211.6L183.6 274.3L218.6 280.1M221.5 211.6L252 232M119 196L71.4 218.9L81.1 309L42.2 376.1M81.1 309L35.3 356M183.6 274.3L160.9 241.5M156.9 114.2L146.2 196.4"/>
+          <g class="nos"><circle cx="206.5" cy="7" r="4.5"/><circle cx="221.5" cy="211.6" r="4.5"/><circle cx="146.2" cy="196.4" r="4.5"/><circle cx="183.6" cy="274.3" r="4.5"/><circle cx="71.4" cy="218.9" r="4.5"/><circle cx="81.1" cy="309" r="4.5"/><circle cx="42.2" cy="376.1" r="4.5"/></g>
+          <g class="usinas"><use href="#i-eol" x="207.6" y="269.1" width="22" height="22" color="#ffffff"/><use href="#i-eol" x="241" y="221" width="22" height="22" color="#ffffff"/><g class="sol"><rect x="26.8" y="349.5" width="17" height="13" rx="1.5"/><path d="M32.5 349.5V362.5M38.2 349.5V362.5M26.8 356H43.8"/></g><g class="sol"><rect x="152.4" y="235" width="17" height="13" rx="1.5"/><path d="M158.1 235V248M163.8 235V248M152.4 241.5H169.4"/></g><path class="hid" d="M119 184C124.5 191.5 128 196 128 199.5A9 9 0 0 1 110 199.5C110 196 113.5 191.5 119 184Z"/><g class="bio" transform="translate(-29 18)"><path d="M174 108C174 94 183 86 198 85C198 99 190 108 174 108Z"/><path d="M175 107L191 92" class="veio"/></g></g>
+        </svg>
+      </a>
+      <div class="ramo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="etapas">
+        <div class="etapa"><span class="fase">Linha de base</span><article class="no" id="no-1"><div class="cab-no"><span class="k">01</span></div><h4>Diagnóstico Eletroenergético Territorializado</h4><p>Geração, rede AT/MT/BT, 101 subestações, 318 alimentadores, consumo e qualidade (DEC/FEC e tensão).</p><div class="acesso"><a href="#caderno-1"><svg width="13" height="13"><use href="#i-pdf"/></svg>PDF</a><a href="#mapa-1"><svg width="13" height="13"><use href="#i-mapa"/></svg>Mapa</a><a href="#painel-1"><svg width="13" height="13"><use href="#i-graf"/></svg>Dashboard</a></div></article></div>
+        <div class="etapa"><span class="fase">Cenários</span><article class="no" id="no-2"><div class="cab-no"><span class="k">02</span></div><h4>Cenários e Projeções</h4><p>Projeções de demanda e reforços de infraestrutura até 2035 (MVA, CAPEX e obras do PDD).</p><div class="acesso"><a href="#caderno-2"><svg width="13" height="13"><use href="#i-pdf"/></svg>PDF</a><a href="#mapa-2"><svg width="13" height="13"><use href="#i-mapa"/></svg>Mapa</a><a href="#painel-2"><svg width="13" height="13"><use href="#i-graf"/></svg>Dashboard</a></div></article></div>
+        <div class="etapa"><span class="fase">Componentes</span><div class="pilha"><article class="no" id="no-3"><div class="cab-no"><span class="k">03</span></div><h4>Componente Social</h4><p>Acesso à energia, Tarifa Social, Luz para Todos e vulnerabilidade elétrica (IVEL).</p><div class="acesso"><a href="#caderno-3"><svg width="13" height="13"><use href="#i-pdf"/></svg>PDF</a><a href="#mapa-3"><svg width="13" height="13"><use href="#i-mapa"/></svg>Mapa</a><a href="#painel-3"><svg width="13" height="13"><use href="#i-graf"/></svg>Dashboard</a></div></article><article class="no" id="no-4"><div class="cab-no"><span class="k">04</span></div><h4>Componente Ambiental</h4><p>Sensibilidade territorial em classes R1–R4, áreas protegidas, recursos hídricos e biomas.</p><div class="acesso"><a href="#caderno-4"><svg width="13" height="13"><use href="#i-pdf"/></svg>PDF</a><a href="#mapa-4"><svg width="13" height="13"><use href="#i-mapa"/></svg>Mapa</a><a href="#painel-4"><svg width="13" height="13"><use href="#i-graf"/></svg>Dashboard</a></div></article></div></div>
+        <div class="etapa"><span class="fase">Síntese</span><article class="no sintese" id="no-5"><div class="cab-no"><span class="k">05</span></div><h4>Territorialização e Zoneamento Eletroenergético Estratégico</h4><p>Mapas de aptidão AHP em grade de 1 km (254.131 células) por vetor produtivo e diretrizes por território.</p><ul class="zonas"><li>Indústria Geral (MT e AT)</li><li>Agro Agrícola (AG-A)</li><li>Agro Pecuária (AG-P)</li><li>Data Centers (69/138 kV)</li><li>Hidrogênio Verde (H2V)</li></ul><div class="acesso"><a href="#caderno-5"><svg width="13" height="13"><use href="#i-pdf"/></svg>PDF</a><a href="#mapa-5"><svg width="13" height="13"><use href="#i-mapa"/></svg>Mapa</a><a href="#painel-5"><svg width="13" height="13"><use href="#i-graf"/></svg>Dashboard</a></div></article></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco cinza" id="cadernos">
+  <div class="wrap">
+    <div class="cab centro">
+      <h2>Cadernos do PEEPI em PDF</h2>
+      <p>Os cinco Cadernos Técnicos do PEEPI reúnem diagnóstico, cenários até 2035, componentes social e ambiental e o zoneamento estratégico do território. As camadas geográficas e indicadores também podem ser explorados diretamente no <b>Mapa Interativo</b> e no <b>Dashboard</b>.</p>
+    </div>
+    <div class="biblioteca" id="biblioteca"></div>
+  </div>
+</section>
+
+<section class="plataforma" id="plataforma">
+  <svg class="arcos" aria-hidden="true" viewBox="0 0 200 200"><g fill="none" stroke="#3a7bd5" stroke-width=".8"><circle cx="0" cy="0" r="60"/><circle cx="0" cy="0" r="95"/><circle cx="0" cy="0" r="130"/><circle cx="0" cy="0" r="165"/><circle cx="0" cy="0" r="200"/></g></svg>
+  <div class="wrap">
+    <div class="txt">
+      <h2>Mapa Eletroenergético e Dashboard de Indicadores</h2>
+      <p>Além dos cadernos em PDF, o PEEPI oferece duas ferramentas digitais abertas para consulta técnica e tomada de decisão sobre o setor elétrico piauiense:</p>
+      <ul class="recursos">
+        <li><svg width="18" height="18"><use href="#i-ok"/></svg>Camadas vetoriais e rasters dos Cadernos 1 a 5 em WebGL 2D/3D</li>
+        <li><svg width="18" height="18"><use href="#i-ok"/></svg>Análise de Conexão com rota de menor custo em grade de 100 m</li>
+        <li><svg width="18" height="18"><use href="#i-ok"/></svg>6 mapas oficiais de Aptidão Territorial C5 em grade de 1 km</li>
+        <li><svg width="18" height="18"><use href="#i-ok"/></svg>Calculadora de obra, ERD e PFC integrada ao PDD 2026–2035</li>
+        <li><svg width="18" height="18"><use href="#i-ok"/></svg>Seleção espacial de áreas e exportação de pranchas em Modo Poster</li>
+        <li><svg width="18" height="18"><use href="#i-ok"/></svg>Dashboard analítico por Territórios de Desenvolvimento e municípios</li>
+      </ul>
+      <div class="acoes">
+        <a class="btn btn-branco" id="btn-mapa" href="https://magnificent-fox-2c384a.netlify.app/" target="_blank" rel="noopener noreferrer"><svg width="17" height="17"><use href="#i-mapa"/></svg>Abrir Mapa Interativo</a>
+        <a class="btn btn-amarelo" id="btn-dashboard" href="https://pedromenndess.github.io/dashboard_caderno_3/?aba=aptidao&nivel=territorios&mapa=AG-A" target="_blank" rel="noopener noreferrer"><svg width="17" height="17"><use href="#i-graf"/></svg>Abrir Dashboard</a>
+      </div>
+    </div>
+
+    <div class="janela" aria-label="Prévia das ferramentas digitais do PEEPI">
+      <div class="barra">
+        <i></i><i></i><i></i>
+        <span>PEEPI · Prévia Interativa</span>
+        <div class="modo-switch" role="group" aria-label="Alternar prévia entre Mapa Interativo e Dashboard">
+          <button type="button" data-modo="mapa" aria-pressed="true">Mapa Interativo</button>
+          <button type="button" data-modo="dashboard" aria-pressed="false">Dashboard</button>
+        </div>
+      </div>
+      <div class="corpo">
+        <div class="lateral" role="tablist" aria-label="Módulos">
+          <b>PEEPI</b>
+          <button role="tab" data-p="1" aria-selected="true">01 · Diagnóstico</button>
+          <button role="tab" data-p="2" aria-selected="false">02 · Cenários 2035</button>
+          <button role="tab" data-p="3" aria-selected="false">03 · Social · IVEL</button>
+          <button role="tab" data-p="4" aria-selected="false">04 · Ambiental</button>
+          <button role="tab" data-p="5" aria-selected="false">05 · Aptidão C5</button>
+        </div>
+        <div class="painel">
+          <div class="tt" id="jt">Módulo 01 · Diagnóstico</div>
+          <div class="filtros" id="jf"><span>224 municípios</span><span>12 Territórios</span><span>BDGD 2025</span></div>
+          <div class="kpis" id="jk"></div>
+          <div class="graf" id="jg"></div>
+        </div>
+      </div>
+      <div class="legenda">Prévia ilustrativa · Acesse os dados completos no <a href="https://magnificent-fox-2c384a.netlify.app/" target="_blank" rel="noopener noreferrer">Mapa Interativo</a> ou no <a href="https://pedromenndess.github.io/dashboard_caderno_3/?aba=aptidao&nivel=territorios&mapa=AG-A" target="_blank" rel="noopener noreferrer">Dashboard</a>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco cinza" id="parceiros">
+  <div class="wrap">
+    <div class="cab centro">
+      <h2>Quem conduz o PEEPI</h2>
+    </div>
+    <div class="parceiros">
+      <div class="parceiro"><b>Governo do Piauí</b><span>Titular do plano e da política energética estadual (Decreto nº 24.520/2026).</span></div>
+      <div class="parceiro"><b>SEPLAN-PI · SUMER</b><span>Coordenação geral e elaboração técnica pela Superintendência de Mineração e Energias Renováveis.</span></div>
+      <div class="parceiro"><b>GT Interinstitucional</b><span>SEPLAN, Investe Piauí, AGRESPI, SEMARH e UESPI (NUFPERPI), com participação da Equatorial Piauí.</span></div>
+      <div class="parceiro"><b>PNUD</b><span>Cooperação técnica internacional pelo Projeto BRA/19/003.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Rodapé Institucional Padrão SEPLAN-PI (dados.pi.gov.br / dialogos.pi.gov.br) -->
+<footer class="seplan-footer">
+  <div class="seplan-footer__inner wrap">
+    <div class="seplan-footer__top">
+      <a href="https://www.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer" class="seplan-footer__logo-link" aria-label="SEPLAN-PI">
+        <img src="assets/logo-seplan-white.svg" alt="Logo SEPLAN" class="seplan-footer__logo" width="350" height="120">
+      </a>
+      <nav class="seplan-footer__nav" aria-label="Navegação do rodapé">
+        <a href="#inicio">Início</a>
+        <a href="#plano">O PEEPI</a>
+        <a href="#cadernos">Cadernos</a>
+        <a href="https://magnificent-fox-2c384a.netlify.app/" target="_blank" rel="noopener noreferrer">Mapa Interativo</a>
+        <a href="https://pedromenndess.github.io/dashboard_caderno_3/?aba=aptidao&nivel=territorios&mapa=AG-A" target="_blank" rel="noopener noreferrer">Dashboard</a>
+        <a href="#parceiros">Governança</a>
+      </nav>
+      <div class="seplan-footer__social" aria-label="Canais oficiais da SEPLAN-PI">
+        <a href="mailto:gabinete@seplan.pi.gov.br" target="_blank" rel="noopener noreferrer" class="seplan-footer__social-link" aria-label="E-mail da SEPLAN-PI">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="seplan-footer__social-icon" aria-hidden="true">
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/seplan_pi/" target="_blank" rel="noopener noreferrer" class="seplan-footer__social-link" aria-label="Instagram da SEPLAN-PI">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="seplan-footer__social-icon" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UCImPGFdsVo3oGX_eIhwIMlA" target="_blank" rel="noopener noreferrer" class="seplan-footer__social-link" aria-label="YouTube da SEPLAN-PI">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="seplan-footer__social-icon" aria-hidden="true">
+            <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+            <path d="m10 15 5-3-5-3z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="seplan-footer__bottom">
+      <p>© SEPLAN 2026 • Todos os Direitos Reservados</p>
+      <span>PEEPI · Planejamento Eletroenergético do Estado do Piauí</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
