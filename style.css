@@ -36,7 +36,7 @@ p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:3px solid var(--amarelo-sol);outline-offset:2px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:600;font-size:14px;text-decoration:none;border-radius:6px;padding:13px 22px;border:0;cursor:pointer;transition:background .15s,transform .15s;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:600;font-size:14px;text-decoration:none;border-radius:6px;padding:13px 22px;border:1px solid transparent;cursor:pointer;transition:background .15s,transform .15s;line-height:1.2}
 .btn svg{flex:none}
 .btn-verde{background:var(--verde-piaui);color:#fff}
 .btn-verde:hover{background:var(--verde-hover)}
@@ -231,7 +231,8 @@ nav.principal a.lk:hover::after{transform:scaleX(1)}
 .hero h1{font-weight:800;font-size:clamp(32px,4.5vw,52px);line-height:1.1;letter-spacing:-.015em;max-width:18ch}
 .hero .lead{font-size:17px;line-height:1.7;color:var(--azul-nevoa);max-width:60ch}
 .hero .lead b{color:#fff;font-weight:600}
-.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero .acoes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:fit-content;max-width:100%;gap:12px;margin-top:6px}
+.hero .acoes .btn{white-space:nowrap}
 .hero-metricas{
   margin-top:26px;
   padding-top:22px;
@@ -245,7 +246,7 @@ nav.principal a.lk:hover::after{transform:scaleX(1)}
 .hero-metricas b{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.2vw,26px);color:var(--amarelo-sol);line-height:1.15;letter-spacing:-.01em}
 .hero-metricas span{font-size:12.5px;color:var(--azul-nevoa);line-height:1.35}
 @media (max-width:860px){.hero-metricas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.hero .wrap{padding-block:56px 60px}.hero .veu{background:linear-gradient(180deg,rgba(6,43,95,.92),rgba(11,78,162,.80))}}
+@media (max-width:720px){.hero .wrap{padding-block:56px 60px}.hero .veu{background:linear-gradient(180deg,rgba(6,43,95,.92),rgba(11,78,162,.80))}.hero .acoes{grid-auto-flow:row;width:100%}}
 @media (max-width:440px){.hero-metricas{grid-template-columns:1fr}}
 
 /* =========================================================
