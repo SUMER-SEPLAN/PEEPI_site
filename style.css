@@ -499,7 +499,10 @@ section.bloco.cinza{background:var(--superficie)}
 .parceiros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .parceiro{border:1px solid var(--linha);border-radius:10px;padding:20px 20px 24px;display:grid;gap:8px;align-content:start;background:var(--papel)}
 .parceiro-logo{height:68px;border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px;color:#fff}
+.parceiro-logo.is-claro{background:var(--superficie);border:1px solid var(--linha)}
 .parceiro-logo img{height:38px;width:auto;max-width:46%;object-fit:contain;display:block}
+.parceiro-logo.is-claro img{height:48px;max-width:85%}
+.parceiro-logo img.logo-pnud{height:50px}
 .parceiro-logo .pl-sep{width:1px;height:28px;background:rgba(255,255,255,.28);flex:none}
 .parceiro-logo .pl-txt{display:grid;line-height:1.05;text-align:left}
 .parceiro-logo .pl-txt small{font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.82)}
