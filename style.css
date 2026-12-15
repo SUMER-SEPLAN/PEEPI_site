@@ -497,8 +497,14 @@ section.bloco.cinza{background:var(--superficie)}
    Governança / Parceiros
    ========================================================= */
 .parceiros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.parceiro{border:1px solid var(--linha);border-radius:10px;padding:26px 22px;display:grid;gap:6px;align-content:start;background:var(--papel)}
-.parceiro b{font-family:var(--display);font-weight:800;font-size:18px;color:var(--azul-profundo);letter-spacing:-.01em}
+.parceiro{border:1px solid var(--linha);border-radius:10px;padding:20px 20px 24px;display:grid;gap:8px;align-content:start;background:var(--papel)}
+.parceiro-logo{height:68px;border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px;color:#fff}
+.parceiro-logo img{height:38px;width:auto;max-width:46%;object-fit:contain;display:block}
+.parceiro-logo .pl-sep{width:1px;height:28px;background:rgba(255,255,255,.28);flex:none}
+.parceiro-logo .pl-txt{display:grid;line-height:1.05;text-align:left}
+.parceiro-logo .pl-txt small{font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.82)}
+.parceiro-logo .pl-txt b{font-family:var(--display);font-size:18px;font-weight:900;color:#fff;letter-spacing:.01em}
+.parceiro>b{font-family:var(--display);font-weight:800;font-size:18px;color:var(--azul-profundo);letter-spacing:-.01em}
 .parceiro span{font-size:13.5px;color:var(--tinta-suave);line-height:1.5}
 @media (max-width:860px){.parceiros{grid-template-columns:1fr 1fr}}
 @media (max-width:440px){.parceiros{grid-template-columns:1fr}}
