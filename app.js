@@ -1,7 +1,7 @@
 (function () {
   /* CONFIGURAÇÃO: endereços das ferramentas digitais e dos PDFs dos cadernos. */
   var MAPA_URL = "https://magnificent-fox-2c384a.netlify.app/";
-  var DASHBOARD_URL = "https://pedromenndess.github.io/dashboard_caderno_3/?aba=aptidao&nivel=territorios&mapa=AG-A";
+  var DASHBOARD_URL = "https://sumer-seplan.github.io/PEEPI_dashboard/";
 
   var CADERNOS = [
     {
