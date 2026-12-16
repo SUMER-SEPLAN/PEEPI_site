@@ -5,7 +5,7 @@ Portal institucional de entrada para o **Planejamento Eletroenergético do Estad
 ## O que reúne este portal
 
 - **Cadernos Técnicos (01 a 05):** acesso direto à estrutura e aos PDFs dos cadernos de Diagnóstico Eletroenergético, Cenários e Projeções (2035), Componente Social (IVEL), Componente Ambiental (Triagem R1–R4) e Territorialização e Zoneamento Eletroenergético Estratégico.
-- **Mapa Eletroenergético Interativo (WebGIS):** visualização de camadas dos Cadernos 1 a 5, Análise de Conexão com rota de menor custo (grade de 100 m), mapas de aptidão C5 e calculadora de obra/ERD/PFC ([acessar mapa](https://magnificent-fox-2c384a.netlify.app/)).
+- **Mapa Eletroenergético Interativo (WebGIS):** visualização de camadas dos Cadernos 1 a 5, Análise de Conexão com rota de menor custo (grade de 100 m), mapas de aptidão C5 e calculadora de obra/ERD/PFC ([acessar mapa](https://sumer-seplan.github.io/PEEPI_mapa/)).
 - **Dashboard de Indicadores:** painel analítico com recortes pelos 224 municípios e 12 Territórios de Desenvolvimento ([acessar dashboard](https://sumer-seplan.github.io/PEEPI_dashboard/)).
 
 ## Estrutura do projeto

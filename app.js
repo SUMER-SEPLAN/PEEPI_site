@@ -1,6 +1,6 @@
 (function () {
   /* CONFIGURAÇÃO: endereços das ferramentas digitais e dos PDFs dos cadernos. */
-  var MAPA_URL = "https://magnificent-fox-2c384a.netlify.app/";
+  var MAPA_URL = "https://sumer-seplan.github.io/PEEPI_mapa/";
   var DASHBOARD_URL = "https://sumer-seplan.github.io/PEEPI_dashboard/";
 
   var CADERNOS = [
